@@ -1,9 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DD JOLIE KOST - Cek Ketersediaan Kamar</title>
+  <!-- Google Fonts: Tema Grafiti Banner DD JOLIE -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -54,9 +59,85 @@
       border: 1px solid rgba(255, 255, 255, 0.48);
     }
 
-    /* Bayangan teks putih lembut agar tetap tajam dan mudah dibaca di atas kolam koi */
+    /* Gradasi gelap lembut agar tulisan hitam tidak terlalu tajam di atas kolam koi */
+    #sindang-total,
+    #pakupatan-total {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 55%, #1e293b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #0f172a;
+      text-shadow: none;
+      filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+    }
+
+    /* Bayangan putih tipis untuk keterbacaan teks non-heading di atas kolam */
     .text-on-pond {
-      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.92), 0 0 8px rgba(255, 255, 255, 0.75);
+    }
+
+    /* ===================================================== */
+    /* TEMA GRAFITI "DD JOLIE" (SESUAI BANNER 69331_2.jpg)   */
+    /* ===================================================== */
+    h2.text-on-pond {
+      font-family: 'Bangers', 'Permanent Marker', 'Arial Black', 'Segoe UI', sans-serif !important;
+      font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.06;
+      background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 28%, #4ade80 58%, #a3e635 78%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #06b6d4;
+      -webkit-text-stroke: 2.5px #0f172a;
+      paint-order: stroke fill;
+      text-shadow: none;
+      filter:
+        drop-shadow(3px 3px 0px #020617)
+        drop-shadow(5px 5px 0px rgba(15, 23, 42, 0.88))
+        drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
+    }
+
+    h3.text-on-pond {
+      font-family: 'Bangers', 'Permanent Marker', 'Arial Black', 'Segoe UI', sans-serif !important;
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem) !important;
+      letter-spacing: 0.06em;
+      line-height: 1.16;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 40%, #4ade80 78%, #a3e635 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #0ea5e9;
+      -webkit-text-stroke: 1.5px #0f172a;
+      paint-order: stroke fill;
+      text-shadow: none;
+      filter:
+        drop-shadow(2px 2px 0px #020617)
+        drop-shadow(3px 3px 0px rgba(15, 23, 42, 0.78));
+    }
+
+    h4.text-on-pond {
+      font-family: 'Bangers', 'Permanent Marker', 'Arial Black', 'Segoe UI', sans-serif !important;
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem) !important;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 40%, #4ade80 78%, #a3e635 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #0ea5e9;
+      -webkit-text-stroke: 1.5px #0f172a;
+      paint-order: stroke fill;
+      text-shadow: none;
+      filter:
+        drop-shadow(1.8px 1.8px 0px #020617)
+        drop-shadow(2.8px 2.8px 0px rgba(15, 23, 42, 0.75));
+    }
+
+    h4.text-on-pond span {
+      -webkit-text-fill-color: #a3e635;
+      -webkit-text-stroke: 1.2px #0f172a;
     }
 
     /* Animasi sorotan kuning saat nomor kamar ditemukan */
@@ -114,16 +195,46 @@
     }
 
     #center-property-watermark span {
-      font-size: clamp(1.25rem, 4.4vw, 3.35rem);
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-align: center;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.35rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.24);
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.22);
+      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.18);
       transform: rotate(-18deg);
-      white-space: nowrap;
       user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      line-height: 1.25;
+      max-width: 92vw;
+    }
+
+    /* ===================================================== */
+    /* HIASAN GRAFITI ABSTRAK (INLINE SVG, NON-BLOCKING)     */
+    /* ===================================================== */
+    .graffiti-decor-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .graffiti-corner {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.42;
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.28));
+    }
+
+    .graffiti-header-accent {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.48;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
     }
 
     /* Overlay pelindung otomatis saat jendela kehilangan fokus, tersembunyi, atau PrintScreen ditekan */
@@ -148,6 +259,7 @@
     /* Sembunyikan/masking konten saat print / save-as-pdf / print-screen dialog */
     @media print {
       #koi-canvas,
+      #center-property-watermark,
       #screen-privacy-mask,
       .relative.z-10 {
         display: none !important;
@@ -168,8 +280,83 @@
 </head>
 <body class="text-slate-900 privacy-protected">
 
-  <!-- Background Animasi Kolam Ikan Koi -->
+  <!-- Background Animasi Kolam Ikan Koi, Kura-Kura & Ikan Sapu-Sapu -->
   <canvas id="koi-canvas"></canvas>
+
+  <!-- Lapisan Hiasan Grafiti Abstrak (Sudut & Tepi Layar) -->
+  <div class="graffiti-decor-layer" aria-hidden="true">
+    <!-- Grafiti Abstrak Kiri Atas -->
+    <svg class="graffiti-corner -top-4 -left-4 w-48 sm:w-64 h-48 sm:h-64" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Swoosh dinamis biru elektrik & cyan -->
+      <path d="M-10 68 C45 18, 125 8, 178 46 C132 42, 68 56, 18 112 Z" fill="#06b6d4" fill-opacity="0.55" />
+      <path d="M-5 92 C58 42, 138 30, 198 64 C146 62, 82 82, 24 136 Z" fill="#2563eb" fill-opacity="0.45" />
+      <!-- Aksen garis neon hijau limau -->
+      <path d="M12 150 Q78 96 156 112" stroke="#a3e635" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.7" />
+      <path d="M22 162 Q68 122 126 128" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 8" stroke-opacity="0.65" />
+      <!-- Tetesan cat tipis -->
+      <rect x="64" y="68" width="4" height="30" rx="2" fill="#06b6d4" fill-opacity="0.6" />
+      <circle cx="66" cy="105" r="2.6" fill="#06b6d4" fill-opacity="0.6" />
+      <rect x="98" y="54" width="3.5" height="22" rx="1.75" fill="#a3e635" fill-opacity="0.75" />
+      <circle cx="99.75" cy="82" r="2.2" fill="#a3e635" fill-opacity="0.75" />
+      <!-- Cipratan cat semprot -->
+      <circle cx="145" cy="36" r="5" fill="#a3e635" fill-opacity="0.65" />
+      <circle cx="162" cy="24" r="3" fill="#38bdf8" fill-opacity="0.75" />
+      <circle cx="176" cy="78" r="4" fill="#0f172a" fill-opacity="0.45" />
+      <circle cx="132" cy="86" r="2.5" fill="#06b6d4" fill-opacity="0.7" />
+      <circle cx="48" cy="128" r="3.5" fill="#2563eb" fill-opacity="0.6" />
+      <circle cx="112" cy="104" r="2" fill="#f8fafc" fill-opacity="0.45" />
+      <!-- Aksen geometris silang -->
+      <path d="M182 32 L192 42 M192 32 L182 42" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7" />
+      <polygon points="154,90 164,84 162,96" fill="#0f172a" fill-opacity="0.4" />
+    </svg>
+
+    <!-- Grafiti Abstrak Kanan Atas -->
+    <svg class="graffiti-corner top-10 -right-6 w-44 sm:w-60 h-44 sm:h-60" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Swoosh neon lime & charcoal -->
+      <path d="M230 34 C162 28, 92 64, 48 122 C96 92, 162 74, 224 88 Z" fill="#a3e635" fill-opacity="0.45" />
+      <path d="M230 68 C172 64, 118 98, 76 146 C122 120, 174 108, 226 118 Z" fill="#0f172a" fill-opacity="0.38" />
+      <path d="M210 18 Q138 38 92 92" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65" />
+      <!-- Tetesan -->
+      <rect x="148" y="80" width="4" height="28" rx="2" fill="#4ade80" fill-opacity="0.65" />
+      <circle cx="150" cy="115" r="2.4" fill="#4ade80" fill-opacity="0.65" />
+      <rect x="122" y="96" width="3" height="20" rx="1.5" fill="#2563eb" fill-opacity="0.6" />
+      <!-- Cipratan -->
+      <circle cx="72" cy="54" r="4.5" fill="#06b6d4" fill-opacity="0.65" />
+      <circle cx="54" cy="70" r="2.8" fill="#a3e635" fill-opacity="0.7" />
+      <circle cx="88" cy="112" r="3.5" fill="#38bdf8" fill-opacity="0.6" />
+      <circle cx="110" cy="44" r="2.2" fill="#0f172a" fill-opacity="0.45" />
+      <path d="M40 100 L50 110 M50 100 L40 110" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65" />
+    </svg>
+
+    <!-- Grafiti Abstrak Kiri Bawah -->
+    <svg class="graffiti-corner -bottom-6 -left-6 w-48 sm:w-64 h-48 sm:h-64" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8 148 C56 178, 128 192, 206 168 C142 208, 72 228, -12 224 Z" fill="#2563eb" fill-opacity="0.45" />
+      <path d="M-6 182 C62 198, 124 206, 178 194 C122 224, 62 238, -8 238 Z" fill="#4ade80" fill-opacity="0.45" />
+      <path d="M18 112 Q84 156 168 158" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="14 8" stroke-opacity="0.6" />
+      <!-- Cipratan & bentuk geometris -->
+      <circle cx="52" cy="134" r="4" fill="#a3e635" fill-opacity="0.7" />
+      <circle cx="88" cy="122" r="2.8" fill="#0f172a" fill-opacity="0.45" />
+      <circle cx="134" cy="144" r="3.5" fill="#38bdf8" fill-opacity="0.65" />
+      <circle cx="164" cy="132" r="2" fill="#a3e635" fill-opacity="0.75" />
+      <polygon points="36,96 46,90 44,104" fill="#06b6d4" fill-opacity="0.55" />
+      <path d="M108 110 L118 120 M118 110 L108 120" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65" />
+    </svg>
+
+    <!-- Grafiti Abstrak Kanan Bawah -->
+    <svg class="graffiti-corner -bottom-4 -right-4 w-48 sm:w-64 h-48 sm:h-64" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M248 118 C184 148, 128 192, 68 236 C128 228, 194 218, 250 188 Z" fill="#06b6d4" fill-opacity="0.48" />
+      <path d="M248 158 C192 178, 146 208, 102 242 C156 238, 206 228, 250 212 Z" fill="#a3e635" fill-opacity="0.42" />
+      <path d="M216 96 Q148 142 88 202" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-opacity="0.6" />
+      <!-- Tetesan & cipratan -->
+      <rect x="178" y="156" width="4" height="24" rx="2" fill="#0f172a" fill-opacity="0.45" />
+      <circle cx="180" cy="186" r="2.2" fill="#0f172a" fill-opacity="0.45" />
+      <circle cx="136" cy="138" r="4.5" fill="#4ade80" fill-opacity="0.65" />
+      <circle cx="116" cy="164" r="3" fill="#38bdf8" fill-opacity="0.7" />
+      <circle cx="158" cy="112" r="2.5" fill="#a3e635" fill-opacity="0.75" />
+      <circle cx="96" cy="196" r="3.5" fill="#06b6d4" fill-opacity="0.65" />
+      <path d="M168 100 L178 110 M178 100 L168 110" stroke="#06b6d4" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.65" />
+    </svg>
+  </div>
 
   <!-- Watermark Tengah Halaman -->
   <div id="center-property-watermark" aria-hidden="true">
@@ -226,11 +413,13 @@
 
     <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-12 flex-1">
 
-      <!-- 1. BANNER UTAMA (Tidak Diubah Sedikit Pun) -->
-      <section class="w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-white/60 bg-white/10">
-        <img src="69331.jpg"
+      <!-- 1. BANNER UTAMA (69331_3.jpg — Tepat di Atas Tulisan DD JOLIE SINDANG) -->
+      <section class="w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-white/60 bg-slate-900/10">
+        <img src="69331_3.jpg"
              alt="Banner DD JOLIE KOST"
-             class="w-full h-auto block object-contain"
+             loading="eager"
+             decoding="sync"
+             class="w-full h-auto max-h-[85vh] block object-cover sm:object-contain mx-auto"
              onerror="this.onerror=null;this.src='https://placehold.co/1200x420/0e7490/ffffff?text=DD+JOLIE+KOST';" />
       </section>
 
@@ -238,7 +427,15 @@
       <!-- BAGIAN 1: DD JOLIE SINDANG (47 Kamar: 1-28, 29-48) -->
       <!-- ================================================== -->
       <section class="glass-card rounded-2xl p-2 sm:p-4 space-y-8">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-white/50 pb-3">
+        <div class="relative flex flex-wrap items-center justify-between gap-2 border-b-2 border-white/50 pb-3">
+          <!-- Aksen Grafiti Abstrak di Belakang Judul Sindang -->
+          <svg class="graffiti-header-accent -top-5 -left-3 w-56 sm:w-80 h-20" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 52 C74 14, 184 8, 296 34 C228 34, 118 46, 22 68 Z" fill="#06b6d4" fill-opacity="0.34" />
+            <path d="M18 62 Q128 24 276 44" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.58" />
+            <circle cx="288" cy="22" r="4" fill="#a3e635" fill-opacity="0.65" />
+            <circle cx="304" cy="36" r="2.5" fill="#38bdf8" fill-opacity="0.7" />
+            <circle cx="48" cy="20" r="3" fill="#2563eb" fill-opacity="0.55" />
+          </svg>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-black tracking-tight text-on-pond">
             DD JOLIE SINDANG
           </h2>
@@ -406,7 +603,15 @@
       <!-- BAGIAN 2: DD JOLIE PAKUPATAN (20 Kamar: 1-10, 11-21) -->
       <!-- ===================================================== -->
       <section class="glass-card rounded-2xl p-2 sm:p-4 space-y-8">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-white/50 pb-3">
+        <div class="relative flex flex-wrap items-center justify-between gap-2 border-b-2 border-white/50 pb-3">
+          <!-- Aksen Grafiti Abstrak di Belakang Judul Pakupatan -->
+          <svg class="graffiti-header-accent -top-5 -left-3 w-56 sm:w-80 h-20" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 46 C96 10, 210 14, 304 42 C216 36, 112 44, 18 66 Z" fill="#2563eb" fill-opacity="0.32" />
+            <path d="M14 58 Q138 18 282 48" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="16 8" stroke-opacity="0.58" />
+            <circle cx="294" cy="26" r="3.8" fill="#06b6d4" fill-opacity="0.65" />
+            <circle cx="272" cy="18" r="2.6" fill="#a3e635" fill-opacity="0.7" />
+            <circle cx="38" cy="24" r="3" fill="#0f172a" fill-opacity="0.4" />
+          </svg>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-black tracking-tight text-on-pond">
             DD JOLIE PAKUPATAN
           </h2>
@@ -724,9 +929,6 @@
         copyBtn.addEventListener('click', () => {
           const phone = '087871817585';
           fallbackCopyText(phone);
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(phone).catch(() => {});
-          }
           if (copyFeedback) {
             copyFeedback.classList.remove('hidden');
             setTimeout(() => copyFeedback.classList.add('hidden'), 1800);
@@ -763,7 +965,7 @@
         if (availEl) availEl.textContent = availCount;
         if (occEl) occEl.textContent = occCount;
 
-        // Render Kotak-Kotak Kamar (View-Only, non-clickable)
+        // Render Kotak-Kotak Kamar (Non-clickable)
         function renderGrid(gridId, roomList) {
           const grid = document.getElementById(gridId);
           if (!grid) return;
@@ -938,7 +1140,7 @@
       });
 
       // =====================================================
-      // 3. ANIMASI KOLAM IKAN KOI (Tersebar Merata & Beragam)
+      // 3. ANIMASI KOLAM IKAN KOI, KURA-KURA & SAPU-SAPU
       // =====================================================
       const canvas = document.getElementById('koi-canvas');
       if (!canvas) return;
@@ -1144,7 +1346,6 @@
         ctx.restore();
       }
 
-      // Menggambar Kura-Kura dengan kepala, empat kaki mendayung, dan pola tempurung
       function drawTurtle(turtle, time) {
         if (!Number.isFinite(turtle.x) || !Number.isFinite(turtle.y)) return;
         const s = Number.isFinite(turtle.size) && turtle.size > 0 ? turtle.size : 1;
@@ -1159,13 +1360,11 @@
         ctx.translate(turtle.x, turtle.y);
         ctx.rotate(safeAngle);
 
-        // Bayangan lembut di bawah kura-kura
         ctx.fillStyle = 'rgba(0, 20, 25, 0.24)';
         ctx.beginPath();
         ctx.ellipse(-2, 7, 22 * s, 17 * s, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Kaki depan kiri & kanan
         ctx.fillStyle = turtle.palette.limb;
         ctx.save();
         ctx.translate(10 * s, -13 * s);
@@ -1183,7 +1382,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Kaki belakang kiri & kanan
         ctx.save();
         ctx.translate(-11 * s, -12 * s);
         ctx.rotate(-2.3 + paddleBack);
@@ -1200,7 +1398,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Ekor kecil
         ctx.save();
         ctx.translate(-18 * s, 0);
         ctx.rotate(paddleBack * 0.45);
@@ -1212,7 +1409,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Kepala & mata
         ctx.save();
         ctx.translate(19 * s, 0);
         ctx.rotate(headBob);
@@ -1228,7 +1424,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Tempurung (carapace) & motif scute heksagonal
         ctx.fillStyle = turtle.palette.shell;
         ctx.beginPath();
         ctx.ellipse(0, 0, 17.5 * s, 14.5 * s, 0, 0, Math.PI * 2);
@@ -1240,7 +1435,6 @@
         ctx.ellipse(0, 0, 8 * s, 6.2 * s, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Garis motif tempurung ke tepi
         for (let a = 0; a < 6; a++) {
           const ang = (a * Math.PI) / 3;
           ctx.beginPath();
@@ -1252,7 +1446,6 @@
         ctx.restore();
       }
 
-      // Menggambar Ikan Sapu-Sapu (plecostomus) dengan tubuh berlapis sisik, sirip punggung & ekor
       function drawPleco(pleco, time) {
         if (!Number.isFinite(pleco.x) || !Number.isFinite(pleco.y)) return;
         const s = Number.isFinite(pleco.size) && pleco.size > 0 ? pleco.size : 1;
@@ -1266,20 +1459,17 @@
         ctx.translate(pleco.x, pleco.y);
         ctx.rotate(safeAngle);
 
-        // Bayangan lembut
         ctx.fillStyle = 'rgba(0, 15, 25, 0.25)';
         ctx.beginPath();
         ctx.ellipse(-2, 6, 29 * s, 8 * s, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Sirip dada (pectoral fins) melebar khas sapu-sapu
         ctx.fillStyle = pleco.palette.fin;
         ctx.beginPath();
         ctx.ellipse(8 * s, -12 * s, 11 * s, 4.5 * s, -0.45 + finFlutter, 0, Math.PI * 2);
         ctx.ellipse(8 * s, 12 * s, 11 * s, 4.5 * s, 0.45 - finFlutter, 0, Math.PI * 2);
         ctx.fill();
 
-        // Sirip ekor (caudal fin)
         ctx.save();
         ctx.translate(-25 * s, 0);
         ctx.rotate(tailWave);
@@ -1294,7 +1484,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Tubuh memanjang & meruncing ke ekor
         ctx.fillStyle = pleco.palette.body;
         ctx.beginPath();
         ctx.moveTo(23 * s, 0);
@@ -1304,7 +1493,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Bintik-bintik corak pada tubuh sapu-sapu
         ctx.fillStyle = pleco.palette.spot;
         const spotCoords = [
           [11, -3.5, 2.1], [6, 3.2, 2.2], [1, -4.2, 2.0],
@@ -1316,7 +1504,6 @@
           ctx.fill();
         });
 
-        // Sirip punggung tinggi khas pleco
         ctx.fillStyle = 'rgba(148, 163, 184, 0.48)';
         ctx.beginPath();
         ctx.moveTo(6 * s, -4 * s);
@@ -1325,7 +1512,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Mata kecil di sisi kepala
         ctx.fillStyle = '#f8fafc';
         ctx.beginPath();
         ctx.arc(16 * s, -4.2 * s, 1.6 * s, 0, Math.PI * 2);
@@ -1423,7 +1609,7 @@
         const minEntityDist = Math.max(115, Math.min(safeW, safeH) * 0.2);
         const pad = 35;
 
-        // Update & gambar koi (anti-clumping + home region)
+        // Update & gambar koi
         for (let i = 0; i < koiList.length; i++) {
           const a = koiList[i];
           clampSwimmerState(a, pad);
