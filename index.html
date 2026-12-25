@@ -77,12 +77,119 @@
       z-index: 5;
       position: relative;
     }
+
+    /* Deterensi anti-screenshot & privasi non-input */
+    .privacy-protected,
+    .privacy-protected * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Izinkan seleksi & interaksi normal khusus pada kolom input pencarian */
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+    }
+
+    /* Watermark terpusat bertuliskan "PROPERTY OF DD JOLIE KOST" */
+    #center-property-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #center-property-watermark span {
+      font-size: clamp(1.25rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.24);
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+      transform: rotate(-18deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* Overlay pelindung otomatis saat jendela kehilangan fokus, tersembunyi, atau PrintScreen ditekan */
+    #screen-privacy-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(11, 79, 108, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: none;
+    }
+
+    #screen-privacy-mask.active {
+      display: flex;
+    }
+
+    /* Sembunyikan/masking konten saat print / save-as-pdf / print-screen dialog */
+    @media print {
+      #koi-canvas,
+      #screen-privacy-mask,
+      .relative.z-10 {
+        display: none !important;
+        visibility: hidden !important;
+      }
+
+      body::before {
+        content: "DD JOLIE KOST — Konten dilindungi dan tidak dapat dicetak atau ditangkap layarnya.";
+        display: block;
+        padding: 2rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f172a;
+        text-align: center;
+      }
+    }
   </style>
 </head>
-<body class="text-slate-900">
+<body class="text-slate-900 privacy-protected">
 
   <!-- Background Animasi Kolam Ikan Koi -->
   <canvas id="koi-canvas"></canvas>
+
+  <!-- Watermark Tengah Halaman -->
+  <div id="center-property-watermark" aria-hidden="true">
+    <span>PROPERTY OF DD JOLIE KOST</span>
+  </div>
+
+  <!-- Overlay Masking Otomatis saat Blur / Hidden / PrintScreen -->
+  <div id="screen-privacy-mask" aria-hidden="true">
+    <div class="max-w-md w-full rounded-2xl p-6 text-center bg-slate-900/90 text-white border border-white/25 shadow-2xl">
+      <div class="text-2xl font-extrabold tracking-wide text-amber-300">
+        DD JOLIE KOST • Perlindungan Privasi Layar
+      </div>
+      <p id="privacy-mask-reason" class="text-sm font-semibold text-slate-100 mt-2">
+        Layar disamarkan sementara saat jendela tidak aktif atau percobaan tangkapan layar terdeteksi.
+      </p>
+      <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+        Catatan: Pembatasan tangkapan layar di browser bersifat upaya terbaik (best-effort) dan tidak dapat sepenuhnya mencegah tangkapan layar tingkat sistem operasi maupun kamera eksternal.
+      </p>
+    </div>
+  </div>
 
   <!-- Konten Utama -->
   <div class="relative z-10 min-h-screen flex flex-col">
@@ -202,7 +309,7 @@
               </p>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-white/20 border border-white/55 text-black text-xs font-bold text-on-pond">
-              🔒 Hanya Lihat
+              Info Kamar
             </span>
           </div>
 
@@ -290,7 +397,7 @@
             Daftar Harga — File Excel: <span class="text-emerald-950">DD JOLIE 1 HARGA</span>
           </h4>
           <p class="text-xs sm:text-sm font-semibold text-slate-900 mt-1 text-on-pond">
-            Belum dilampirkan sekarang (Hanya Lihat).
+            Belum dilampirkan sekarang.
           </p>
         </div>
       </section>
@@ -370,7 +477,7 @@
               </p>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-white/20 border border-white/55 text-black text-xs font-bold text-on-pond">
-              🔒 Hanya Lihat
+              Info Kamar
             </span>
           </div>
 
@@ -458,7 +565,7 @@
             Daftar Harga — File Excel: <span class="text-emerald-950">DD JOLIE 2 HARGA</span>
           </h4>
           <p class="text-xs sm:text-sm font-semibold text-slate-900 mt-1 text-on-pond">
-            Belum dilampirkan sekarang (Hanya Lihat).
+            Belum dilampirkan sekarang.
           </p>
         </div>
       </section>
@@ -466,12 +573,132 @@
     </main>
 
     <footer class="py-6 text-center text-xs text-white/95 font-semibold drop-shadow">
-      &copy; 2026 DD JOLIE KOST — Mode Hanya Lihat (View-Only)
+      &copy; 2026 DD JOLIE KOST
     </footer>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // =====================================================
+      // 0. DETERENSI ANTI-SCREENSHOT & PRIVACY MASK
+      // =====================================================
+      const privacyMask = document.getElementById('screen-privacy-mask');
+      const privacyReason = document.getElementById('privacy-mask-reason');
+      let maskTimer = null;
+
+      function showPrivacyMask(message, durationMs = 0) {
+        if (!privacyMask) return;
+        if (privacyReason && message) {
+          privacyReason.textContent = message;
+        }
+        privacyMask.classList.add('active');
+        if (maskTimer !== null) {
+          clearTimeout(maskTimer);
+          maskTimer = null;
+        }
+        if (durationMs > 0) {
+          maskTimer = setTimeout(() => {
+            maskTimer = null;
+            if (!document.hidden && document.hasFocus()) {
+              privacyMask.classList.remove('active');
+            }
+          }, durationMs);
+        }
+      }
+
+      function hidePrivacyMask() {
+        if (!privacyMask) return;
+        if (maskTimer !== null) {
+          clearTimeout(maskTimer);
+          maskTimer = null;
+        }
+        privacyMask.classList.remove('active');
+      }
+
+      // Blokir menu klik kanan, salin/potong di luar input, dan drag
+      document.addEventListener('contextmenu', (e) => {
+        const target = e.target;
+        const isEditable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+        if (!isEditable) {
+          e.preventDefault();
+          showPrivacyMask('Menu klik kanan dinonaktifkan untuk melindungi privasi informasi kamar.', 1600);
+        }
+      });
+
+      ['copy', 'cut', 'dragstart'].forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+          const target = e.target;
+          const isEditable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+          if (evtName !== 'dragstart' && isEditable) return;
+          e.preventDefault();
+          if (evtName === 'copy' || evtName === 'cut') {
+            showPrivacyMask('Penyalinan konten halaman dibatasi.', 1500);
+          }
+        });
+      });
+
+      // Deteksi & blokir tombol PrintScreen serta pintasan screenshot/print/devtools umum
+      window.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const isPrintScreen = e.key === 'PrintScreen' || key === 'printscreen' || e.keyCode === 44;
+        const hasModifier = e.ctrlKey || e.metaKey;
+        const isSaveScreen = hasModifier && e.shiftKey && key === 's';
+        const isPrintShortcut = hasModifier && key === 'p';
+        const isDevToolsKey =
+          e.key === 'F12' ||
+          key === 'f12' ||
+          (hasModifier && e.shiftKey && ['i', 'j', 'c'].includes(key));
+
+        if (isPrintScreen) {
+          e.preventDefault();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(() => {});
+          }
+          showPrivacyMask(
+            'Tombol PrintScreen terdeteksi — layar disamarkan sementara. (Catatan: pembatasan browser bersifat best-effort dan tidak dapat sepenuhnya menghentikan tangkapan layar OS atau kamera).',
+            2600
+          );
+          return;
+        }
+
+        if (isSaveScreen || isPrintShortcut || isDevToolsKey) {
+          e.preventDefault();
+          showPrivacyMask(
+            'Pintasan sistem/cetak/inspeksi diblokir di halaman ini. (Catatan: pembatasan web bersifat best-effort terhadap tangkapan layar OS atau kamera).',
+            2000
+          );
+        }
+      }, true);
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'PrintScreen' || (e.key || '').toLowerCase() === 'printscreen' || e.keyCode === 44) {
+          e.preventDefault();
+          showPrivacyMask(
+            'Tangkapan layar terdeteksi — perlindungan layar aktif sementara.',
+            2600
+          );
+        }
+      }, true);
+
+      // Masking otomatis saat jendela kehilangan fokus atau tab disembunyikan
+      window.addEventListener('blur', () => {
+        showPrivacyMask('Jendela kehilangan fokus — tampilan disamarkan untuk menjaga privasi.');
+      });
+
+      window.addEventListener('focus', () => {
+        if (!document.hidden && maskTimer === null) {
+          hidePrivacyMask();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          showPrivacyMask('Halaman tidak terlihat — tampilan disamarkan.');
+        } else if (maskTimer === null) {
+          hidePrivacyMask();
+        }
+      });
+
       // =====================================================
       // 1. TOMBOL SALIN NOMOR TELEPON (Kompatibel iFrame)
       // =====================================================
@@ -509,7 +736,6 @@
 
       // =====================================================
       // 2. FACTORY TERISOLASI UNTUK SINDANG & PAKUPATAN
-      //    (Mode 100% Hanya Lihat / View-Only)
       // =====================================================
       function initPropertySection(config) {
         const {
@@ -801,14 +1027,68 @@
         }
       }
 
+      // Inisialisasi 4 Kura-Kura (turtles) tersebar di kolam
+      const turtleCount = 4;
+      const turtleColors = [
+        { shell: '#15803d', scute: '#14532d', limb: '#4d7c0f' },
+        { shell: '#65a30d', scute: '#365314', limb: '#84cc16' },
+        { shell: '#166534', scute: '#052e16', limb: '#3f6212' },
+        { shell: '#854d0e', scute: '#422006', limb: '#a16207' }
+      ];
+      const turtleList = Array.from({ length: turtleCount }, (_, idx) => {
+        const homeX = ((idx + 0.5) / turtleCount) * width;
+        const homeY = (idx % 2 === 0 ? 0.28 : 0.72) * height + (Math.random() - 0.5) * 90;
+        const pal = turtleColors[idx % turtleColors.length];
+        return {
+          x: Math.min(Math.max(homeX + (Math.random() - 0.5) * 120, 50), Math.max(width - 50, 60)),
+          y: Math.min(Math.max(homeY, 50), Math.max(height - 50, 60)),
+          homeX,
+          homeY,
+          angle: Math.random() * Math.PI * 2,
+          speed: 0.28 + Math.random() * 0.18,
+          phase: Math.random() * Math.PI * 2,
+          size: 0.85 + Math.random() * 0.3,
+          palette: pal
+        };
+      });
+
+      // Inisialisasi 5 Ikan Sapu-Sapu (plecostomus) tersebar di kolam
+      const plecoCount = 5;
+      const plecoPalettes = [
+        { body: '#27272a', spot: '#a1a1aa', fin: '#3f3f46' },
+        { body: '#292524', spot: '#d6d3d1', fin: '#44403c' },
+        { body: '#1e293b', spot: '#94a3b8', fin: '#334155' },
+        { body: '#3b2f2f', spot: '#c2a878', fin: '#524141' },
+        { body: '#18181b', spot: '#71717a', fin: '#27272a' }
+      ];
+      const plecoList = Array.from({ length: plecoCount }, (_, idx) => {
+        const homeX = ((idx + 0.5) / plecoCount) * width;
+        const homeY = (idx % 2 === 0 ? 0.78 : 0.38) * height + (Math.random() - 0.5) * 80;
+        const pal = plecoPalettes[idx % plecoPalettes.length];
+        return {
+          x: Math.min(Math.max(homeX + (Math.random() - 0.5) * 110, 50), Math.max(width - 50, 60)),
+          y: Math.min(Math.max(homeY, 50), Math.max(height - 50, 60)),
+          homeX,
+          homeY,
+          angle: Math.random() * Math.PI * 2,
+          speed: 0.38 + Math.random() * 0.22,
+          phase: Math.random() * Math.PI * 2,
+          size: 0.85 + Math.random() * 0.28,
+          palette: pal
+        };
+      });
+
       function drawKoi(fish, time) {
         if (!Number.isFinite(fish.x) || !Number.isFinite(fish.y)) return;
-        const s = fish.size;
-        const wag = Math.sin(time * 0.006 + fish.phase) * 0.28;
+        const s = Number.isFinite(fish.size) && fish.size > 0 ? fish.size : 1;
+        const safeAngle = Number.isFinite(fish.angle) ? fish.angle : 0;
+        const safeTime = Number.isFinite(time) ? time : 0;
+        const safePhase = Number.isFinite(fish.phase) ? fish.phase : 0;
+        const wag = Math.sin(safeTime * 0.006 + safePhase) * 0.28;
 
         ctx.save();
         ctx.translate(fish.x, fish.y);
-        ctx.rotate(fish.angle);
+        ctx.rotate(safeAngle);
 
         // Bayangan lembut
         ctx.fillStyle = 'rgba(0, 20, 30, 0.22)';
@@ -864,42 +1144,297 @@
         ctx.restore();
       }
 
+      // Menggambar Kura-Kura dengan kepala, empat kaki mendayung, dan pola tempurung
+      function drawTurtle(turtle, time) {
+        if (!Number.isFinite(turtle.x) || !Number.isFinite(turtle.y)) return;
+        const s = Number.isFinite(turtle.size) && turtle.size > 0 ? turtle.size : 1;
+        const safeAngle = Number.isFinite(turtle.angle) ? turtle.angle : 0;
+        const safeTime = Number.isFinite(time) ? time : 0;
+        const safePhase = Number.isFinite(turtle.phase) ? turtle.phase : 0;
+        const paddleFront = Math.sin(safeTime * 0.004 + safePhase) * 0.36;
+        const paddleBack = Math.cos(safeTime * 0.004 + safePhase) * 0.3;
+        const headBob = Math.sin(safeTime * 0.0025 + safePhase) * 0.08;
+
+        ctx.save();
+        ctx.translate(turtle.x, turtle.y);
+        ctx.rotate(safeAngle);
+
+        // Bayangan lembut di bawah kura-kura
+        ctx.fillStyle = 'rgba(0, 20, 25, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(-2, 7, 22 * s, 17 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Kaki depan kiri & kanan
+        ctx.fillStyle = turtle.palette.limb;
+        ctx.save();
+        ctx.translate(10 * s, -13 * s);
+        ctx.rotate(-0.55 + paddleFront);
+        ctx.beginPath();
+        ctx.ellipse(4 * s, 0, 8.5 * s, 4.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(10 * s, 13 * s);
+        ctx.rotate(0.55 - paddleFront);
+        ctx.beginPath();
+        ctx.ellipse(4 * s, 0, 8.5 * s, 4.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Kaki belakang kiri & kanan
+        ctx.save();
+        ctx.translate(-11 * s, -12 * s);
+        ctx.rotate(-2.3 + paddleBack);
+        ctx.beginPath();
+        ctx.ellipse(4 * s, 0, 7 * s, 3.6 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(-11 * s, 12 * s);
+        ctx.rotate(2.3 - paddleBack);
+        ctx.beginPath();
+        ctx.ellipse(4 * s, 0, 7 * s, 3.6 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Ekor kecil
+        ctx.save();
+        ctx.translate(-18 * s, 0);
+        ctx.rotate(paddleBack * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(0, -2.5 * s);
+        ctx.lineTo(-7 * s, 0);
+        ctx.lineTo(0, 2.5 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Kepala & mata
+        ctx.save();
+        ctx.translate(19 * s, 0);
+        ctx.rotate(headBob);
+        ctx.fillStyle = turtle.palette.limb;
+        ctx.beginPath();
+        ctx.ellipse(3 * s, 0, 7.5 * s, 5.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(4.5 * s, -2.8 * s, 1.3 * s, 0, Math.PI * 2);
+        ctx.arc(4.5 * s, 2.8 * s, 1.3 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Tempurung (carapace) & motif scute heksagonal
+        ctx.fillStyle = turtle.palette.shell;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 17.5 * s, 14.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = turtle.palette.scute;
+        ctx.lineWidth = 1.6 * s;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 8 * s, 6.2 * s, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Garis motif tempurung ke tepi
+        for (let a = 0; a < 6; a++) {
+          const ang = (a * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * 7.5 * s, Math.sin(ang) * 5.8 * s);
+          ctx.lineTo(Math.cos(ang) * 16.5 * s, Math.sin(ang) * 13.5 * s);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      // Menggambar Ikan Sapu-Sapu (plecostomus) dengan tubuh berlapis sisik, sirip punggung & ekor
+      function drawPleco(pleco, time) {
+        if (!Number.isFinite(pleco.x) || !Number.isFinite(pleco.y)) return;
+        const s = Number.isFinite(pleco.size) && pleco.size > 0 ? pleco.size : 1;
+        const safeAngle = Number.isFinite(pleco.angle) ? pleco.angle : 0;
+        const safeTime = Number.isFinite(time) ? time : 0;
+        const safePhase = Number.isFinite(pleco.phase) ? pleco.phase : 0;
+        const tailWave = Math.sin(safeTime * 0.0075 + safePhase) * 0.34;
+        const finFlutter = Math.sin(safeTime * 0.006 + safePhase) * 0.14;
+
+        ctx.save();
+        ctx.translate(pleco.x, pleco.y);
+        ctx.rotate(safeAngle);
+
+        // Bayangan lembut
+        ctx.fillStyle = 'rgba(0, 15, 25, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(-2, 6, 29 * s, 8 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sirip dada (pectoral fins) melebar khas sapu-sapu
+        ctx.fillStyle = pleco.palette.fin;
+        ctx.beginPath();
+        ctx.ellipse(8 * s, -12 * s, 11 * s, 4.5 * s, -0.45 + finFlutter, 0, Math.PI * 2);
+        ctx.ellipse(8 * s, 12 * s, 11 * s, 4.5 * s, 0.45 - finFlutter, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sirip ekor (caudal fin)
+        ctx.save();
+        ctx.translate(-25 * s, 0);
+        ctx.rotate(tailWave);
+        ctx.fillStyle = pleco.palette.fin;
+        ctx.beginPath();
+        ctx.moveTo(0, -3 * s);
+        ctx.lineTo(-15 * s, -10 * s);
+        ctx.lineTo(-12 * s, 0);
+        ctx.lineTo(-15 * s, 10 * s);
+        ctx.lineTo(0, 3 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Tubuh memanjang & meruncing ke ekor
+        ctx.fillStyle = pleco.palette.body;
+        ctx.beginPath();
+        ctx.moveTo(23 * s, 0);
+        ctx.quadraticCurveTo(14 * s, -9.5 * s, -25 * s, -2.5 * s);
+        ctx.lineTo(-25 * s, 2.5 * s);
+        ctx.quadraticCurveTo(14 * s, 9.5 * s, 23 * s, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bintik-bintik corak pada tubuh sapu-sapu
+        ctx.fillStyle = pleco.palette.spot;
+        const spotCoords = [
+          [11, -3.5, 2.1], [6, 3.2, 2.2], [1, -4.2, 2.0],
+          [-4, 2.6, 2.1], [-9, -2.8, 1.9], [-14, 1.8, 1.7], [-19, -1.2, 1.5]
+        ];
+        spotCoords.forEach(([sx, sy, sr]) => {
+          ctx.beginPath();
+          ctx.arc(sx * s, sy * s, sr * s, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Sirip punggung tinggi khas pleco
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.48)';
+        ctx.beginPath();
+        ctx.moveTo(6 * s, -4 * s);
+        ctx.lineTo(-4 * s, -13.5 * s + finFlutter * 12 * s);
+        ctx.lineTo(-11 * s, -3 * s);
+        ctx.closePath();
+        ctx.fill();
+
+        // Mata kecil di sisi kepala
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(16 * s, -4.2 * s, 1.6 * s, 0, Math.PI * 2);
+        ctx.arc(16 * s, 4.2 * s, 1.6 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        ctx.arc(16.4 * s, -4.2 * s, 0.9 * s, 0, Math.PI * 2);
+        ctx.arc(16.4 * s, 4.2 * s, 0.9 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      let lastFrameTime = null;
+
+      function clampSwimmerState(entity, pad) {
+        const safeW = Number.isFinite(width) && width > pad * 2 ? width : Math.max(pad * 2 + 100, 360);
+        const safeH = Number.isFinite(height) && height > pad * 2 ? height : Math.max(pad * 2 + 100, 360);
+
+        if (!Number.isFinite(entity.x)) {
+          entity.x = Number.isFinite(entity.homeX) ? entity.homeX : safeW * 0.5;
+        }
+        if (!Number.isFinite(entity.y)) {
+          entity.y = Number.isFinite(entity.homeY) ? entity.homeY : safeH * 0.5;
+        }
+        if (!Number.isFinite(entity.angle)) {
+          entity.angle = 0;
+        }
+        if (!Number.isFinite(entity.speed) || entity.speed <= 0) {
+          entity.speed = 0.4;
+        }
+        if (!Number.isFinite(entity.phase)) {
+          entity.phase = 0;
+        }
+
+        if (entity.x < pad) {
+          entity.x = pad;
+          entity.angle = Math.PI - entity.angle;
+        } else if (entity.x > safeW - pad) {
+          entity.x = safeW - pad;
+          entity.angle = Math.PI - entity.angle;
+        }
+
+        if (entity.y < pad) {
+          entity.y = pad;
+          entity.angle = -entity.angle;
+        } else if (entity.y > safeH - pad) {
+          entity.y = safeH - pad;
+          entity.angle = -entity.angle;
+        }
+      }
+
       function animate(time) {
-        if (isPaused) return;
-        ctx.clearRect(0, 0, width, height);
+        if (isPaused) {
+          animId = null;
+          return;
+        }
+
+        const safeTime = Number.isFinite(time) ? time : performance.now();
+        const rawDt = lastFrameTime === null ? 16.667 : Math.max(0, safeTime - lastFrameTime);
+        lastFrameTime = safeTime;
+        const dt = Math.min(rawDt, 50) / 16.667;
+
+        const safeW = Number.isFinite(width) && width > 0 ? width : 1;
+        const safeH = Number.isFinite(height) && height > 0 ? height : 1;
+
+        ctx.clearRect(0, 0, safeW, safeH);
 
         // Kilau air (caustics)
         const grad = ctx.createRadialGradient(
-          width * (0.5 + 0.1 * Math.sin(time * 0.0004)),
-          height * (0.4 + 0.08 * Math.cos(time * 0.0005)),
+          safeW * (0.5 + 0.1 * Math.sin(safeTime * 0.0004)),
+          safeH * (0.4 + 0.08 * Math.cos(safeTime * 0.0005)),
           40,
-          width * 0.5,
-          height * 0.5,
-          Math.max(width, height) * 0.8
+          safeW * 0.5,
+          safeH * 0.5,
+          Math.max(safeW, safeH) * 0.8
         );
         grad.addColorStop(0, 'rgba(125, 211, 252, 0.22)');
         grad.addColorStop(1, 'rgba(7, 89, 133, 0.08)');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+        ctx.fillRect(0, 0, safeW, safeH);
 
         // Batu dasar
         ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
         stones.forEach((st) => {
+          if (!Number.isFinite(st.x) || !Number.isFinite(st.y)) return;
           ctx.beginPath();
           ctx.ellipse(st.x, st.y, st.rx, st.ry, st.rot, 0, Math.PI * 2);
           ctx.fill();
         });
 
+        const allSwimmers = [...koiList, ...turtleList, ...plecoList];
+        const minDist = Math.max(125, Math.min(safeW, safeH) * 0.22);
+        const minEntityDist = Math.max(115, Math.min(safeW, safeH) * 0.2);
+        const pad = 35;
+
         // Update & gambar koi (anti-clumping + home region)
-        const minDist = Math.max(125, Math.min(width, height) * 0.22);
         for (let i = 0; i < koiList.length; i++) {
           const a = koiList[i];
+          clampSwimmerState(a, pad);
+
           let steerX = Math.cos(a.angle) * a.speed;
           let steerY = Math.sin(a.angle) * a.speed;
 
           for (let j = 0; j < koiList.length; j++) {
             if (i === j) continue;
             const b = koiList[j];
+            if (!Number.isFinite(b.x) || !Number.isFinite(b.y)) continue;
             const dx = a.x - b.x;
             const dy = a.y - b.y;
             const dist = Math.hypot(dx, dy) || 1;
@@ -910,34 +1445,110 @@
             }
           }
 
-          steerX += (a.homeX - a.x) * 0.00018;
-          steerY += (a.homeY - a.y) * 0.00018;
+          if (Number.isFinite(a.homeX) && Number.isFinite(a.homeY)) {
+            steerX += (a.homeX - a.x) * 0.00018;
+            steerY += (a.homeY - a.y) * 0.00018;
+          }
 
           const targetAngle = Math.atan2(steerY, steerX);
           let diff = targetAngle - a.angle;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          a.angle += diff * 0.05 + Math.sin(time * 0.002 + a.phase) * 0.01;
+          a.angle += (diff * 0.05 + Math.sin(safeTime * 0.002 + a.phase) * 0.01) * dt;
 
-          a.x += Math.cos(a.angle) * a.speed;
-          a.y += Math.sin(a.angle) * a.speed;
+          a.x += Math.cos(a.angle) * a.speed * dt;
+          a.y += Math.sin(a.angle) * a.speed * dt;
 
-          const pad = 35;
-          if (a.x < pad) { a.x = pad; a.angle = Math.PI - a.angle; }
-          if (a.x > width - pad) { a.x = width - pad; a.angle = Math.PI - a.angle; }
-          if (a.y < pad) { a.y = pad; a.angle = -a.angle; }
-          if (a.y > height - pad) { a.y = height - pad; a.angle = -a.angle; }
-
-          drawKoi(a, time);
+          clampSwimmerState(a, pad);
+          drawKoi(a, safeTime);
         }
 
-        // Gelembung udara
+        // Update & gambar kura-kura
+        for (let i = 0; i < turtleList.length; i++) {
+          const t = turtleList[i];
+          clampSwimmerState(t, pad);
+
+          let steerX = Math.cos(t.angle) * t.speed;
+          let steerY = Math.sin(t.angle) * t.speed;
+
+          for (let j = 0; j < allSwimmers.length; j++) {
+            const other = allSwimmers[j];
+            if (other === t || !Number.isFinite(other.x) || !Number.isFinite(other.y)) continue;
+            const dx = t.x - other.x;
+            const dy = t.y - other.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            if (dist < minEntityDist) {
+              const push = ((minEntityDist - dist) / minEntityDist) * 0.06;
+              steerX += (dx / dist) * push;
+              steerY += (dy / dist) * push;
+            }
+          }
+
+          if (Number.isFinite(t.homeX) && Number.isFinite(t.homeY)) {
+            steerX += (t.homeX - t.x) * 0.00014;
+            steerY += (t.homeY - t.y) * 0.00014;
+          }
+
+          const targetAngle = Math.atan2(steerY, steerX);
+          let diff = targetAngle - t.angle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          t.angle += (diff * 0.035 + Math.cos(safeTime * 0.0015 + t.phase) * 0.006) * dt;
+
+          t.x += Math.cos(t.angle) * t.speed * dt;
+          t.y += Math.sin(t.angle) * t.speed * dt;
+
+          clampSwimmerState(t, pad);
+          drawTurtle(t, safeTime);
+        }
+
+        // Update & gambar ikan sapu-sapu
+        for (let i = 0; i < plecoList.length; i++) {
+          const p = plecoList[i];
+          clampSwimmerState(p, pad);
+
+          let steerX = Math.cos(p.angle) * p.speed;
+          let steerY = Math.sin(p.angle) * p.speed;
+
+          for (let j = 0; j < allSwimmers.length; j++) {
+            const other = allSwimmers[j];
+            if (other === p || !Number.isFinite(other.x) || !Number.isFinite(other.y)) continue;
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            if (dist < minEntityDist) {
+              const push = ((minEntityDist - dist) / minEntityDist) * 0.07;
+              steerX += (dx / dist) * push;
+              steerY += (dy / dist) * push;
+            }
+          }
+
+          if (Number.isFinite(p.homeX) && Number.isFinite(p.homeY)) {
+            steerX += (p.homeX - p.x) * 0.00016;
+            steerY += (p.homeY - p.y) * 0.00016;
+          }
+
+          const targetAngle = Math.atan2(steerY, steerX);
+          let diff = targetAngle - p.angle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          p.angle += (diff * 0.04 + Math.sin(safeTime * 0.0018 + p.phase) * 0.008) * dt;
+
+          p.x += Math.cos(p.angle) * p.speed * dt;
+          p.y += Math.sin(p.angle) * p.speed * dt;
+
+          clampSwimmerState(p, pad);
+          drawPleco(p, safeTime);
+        }
+
+        // Gelembung air
         ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
         bubbles.forEach((b) => {
-          b.y -= b.speed;
+          if (!Number.isFinite(b.x) || !Number.isFinite(b.y) || !Number.isFinite(b.speed)) return;
+          b.y -= b.speed * dt;
           if (b.y < -10) {
-            b.y = height + 10;
-            b.x = Math.random() * width;
+            b.y = safeH + 10;
+            b.x = Math.random() * safeW;
           }
           ctx.beginPath();
           ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -946,12 +1557,13 @@
 
         // Daun & bunga teratai
         lilies.forEach((l, idx) => {
+          if (!Number.isFinite(l.x) || !Number.isFinite(l.y)) return;
           ctx.save();
           ctx.translate(
-            l.x + Math.sin(time * 0.001 + idx) * 4,
-            l.y + Math.cos(time * 0.0012 + idx) * 3
+            l.x + Math.sin(safeTime * 0.001 + idx) * 4,
+            l.y + Math.cos(safeTime * 0.0012 + idx) * 3
           );
-          ctx.rotate(l.rot + Math.sin(time * 0.0005 + idx) * 0.06);
+          ctx.rotate(l.rot + Math.sin(safeTime * 0.0005 + idx) * 0.06);
           ctx.fillStyle = 'rgba(22, 101, 52, 0.65)';
           ctx.beginPath();
           ctx.moveTo(0, 0);
@@ -977,19 +1589,50 @@
         animId = requestAnimationFrame(animate);
       }
 
-      window.addEventListener('resize', resizeCanvas);
-      document.addEventListener('visibilitychange', () => {
+      function handleVisibilityChange() {
         if (document.hidden) {
           isPaused = true;
-          if (animId) cancelAnimationFrame(animId);
+          lastFrameTime = null;
+          if (animId !== null) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
         } else {
           isPaused = false;
-          animId = requestAnimationFrame(animate);
+          lastFrameTime = null;
+          if (animId === null) {
+            animId = requestAnimationFrame(animate);
+          }
         }
-      });
+      }
 
-      animId = requestAnimationFrame(animate);
+      function cleanupPondAnimation() {
+        isPaused = true;
+        lastFrameTime = null;
+        if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        if (maskTimer !== null) {
+          clearTimeout(maskTimer);
+          maskTimer = null;
+        }
+        window.removeEventListener('resize', resizeCanvas);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        window.removeEventListener('pagehide', cleanupPondAnimation);
+        window.removeEventListener('beforeunload', cleanupPondAnimation);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      window.addEventListener('pagehide', cleanupPondAnimation);
+      window.addEventListener('beforeunload', cleanupPondAnimation);
+
+      if (!document.hidden) {
+        animId = requestAnimationFrame(animate);
+      }
     });
   </script>
 </body>
 </html>
+```
