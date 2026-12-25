@@ -210,15 +210,17 @@
       max-width: 92vw;
     }
 
-    /* ===================================================== */
-    /* HIASAN GRAFITI ABSTRAK (INLINE SVG, NON-BLOCKING)     */
-    /* ===================================================== */
-    .graffiti-decor-layer {
+    /* Watermark berulang tipis di seluruh halaman (tahan foto kamera eksternal) */
+    #tiled-watermark-layer {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 19;
       pointer-events: none;
       overflow: hidden;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='180' viewBox='0 0 340 180'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' transform='rotate(-22 170 90)' fill='%23ffffff' font-family='Inter, Arial, sans-serif' font-size='16' font-weight='800' letter-spacing='3'%3EPROPERTY OF DD JOLIE KOST%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 340px 180px;
     }
 
     .graffiti-corner {
@@ -237,36 +239,38 @@
     }
 
     /* Overlay pelindung otomatis saat jendela kehilangan fokus, tersembunyi, atau PrintScreen ditekan */
-    #screen-privacy-mask {
+    #privacy-shield {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background: rgba(11, 79, 108, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       pointer-events: none;
     }
 
-    #screen-privacy-mask.active {
+    #privacy-shield.active {
       display: flex;
     }
 
     /* Sembunyikan/masking konten saat print / save-as-pdf / print-screen dialog */
     @media print {
       #koi-canvas,
+      #tiled-watermark-layer,
       #center-property-watermark,
-      #screen-privacy-mask,
+      #privacy-shield,
+      .graffiti-decor-layer,
       .relative.z-10 {
         display: none !important;
         visibility: hidden !important;
       }
 
       body::before {
-        content: "DD JOLIE KOST — Konten dilindungi dan tidak dapat dicetak atau ditangkap layarnya.";
+        content: "Konten Dilindungi • Property of DD Jolie Kost — Tidak dapat dicetak atau ditangkap layarnya.";
         display: block;
         padding: 2rem;
         font-size: 1.1rem;
@@ -354,25 +358,25 @@
       <circle cx="158" cy="112" r="2.5" fill="#a3e635" fill-opacity="0.75" />
       <circle cx="96" cy="196" r="3.5" fill="#06b6d4" fill-opacity="0.65" />
       <path d="M168 100 L178 110 M178 100 L168 110" stroke="#06b6d4" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.65" />
-    </svg>
-  </div>
+  <!-- Watermark Berulang Tipis di Seluruh Halaman -->
+  <div id="tiled-watermark-layer" aria-hidden="true"></div>
 
   <!-- Watermark Tengah Halaman -->
   <div id="center-property-watermark" aria-hidden="true">
     <span>PROPERTY OF DD JOLIE KOST</span>
   </div>
 
-  <!-- Overlay Masking Otomatis saat Blur / Hidden / PrintScreen -->
-  <div id="screen-privacy-mask" aria-hidden="true">
-    <div class="max-w-md w-full rounded-2xl p-6 text-center bg-slate-900/90 text-white border border-white/25 shadow-2xl">
-      <div class="text-2xl font-extrabold tracking-wide text-amber-300">
-        DD JOLIE KOST • Perlindungan Privasi Layar
+  <!-- Overlay Masking Otomatis saat Blur / Hidden / Mouseleave / PrintScreen -->
+  <div id="privacy-shield" aria-hidden="true">
+    <div class="max-w-md w-full rounded-2xl p-6 text-center bg-slate-900/95 text-white border border-white/25 shadow-2xl">
+      <div class="text-xl sm:text-2xl font-extrabold tracking-wide text-amber-300">
+        Konten Dilindungi • Property of DD Jolie Kost
       </div>
       <p id="privacy-mask-reason" class="text-sm font-semibold text-slate-100 mt-2">
         Layar disamarkan sementara saat jendela tidak aktif atau percobaan tangkapan layar terdeteksi.
       </p>
       <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-        Catatan: Pembatasan tangkapan layar di browser bersifat upaya terbaik (best-effort) dan tidak dapat sepenuhnya mencegah tangkapan layar tingkat sistem operasi maupun kamera eksternal.
+        Catatan: Perlindungan browser bersifat upaya terbaik (best-effort) dan tidak dapat sepenuhnya mencegah tangkapan layar tingkat sistem operasi maupun kamera eksternal.
       </p>
     </div>
   </div>
@@ -784,9 +788,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =====================================================
-      // 0. DETERENSI ANTI-SCREENSHOT & PRIVACY MASK
+      // 0. DETERENSI ANTI-SCREENSHOT & PRIVACY SHIELD
       // =====================================================
-      const privacyMask = document.getElementById('screen-privacy-mask');
+      const privacyMask = document.getElementById('privacy-shield');
       const privacyReason = document.getElementById('privacy-mask-reason');
       let maskTimer = null;
 
@@ -819,6 +823,12 @@
         privacyMask.classList.remove('active');
       }
 
+      function clearClipboardBestEffort() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('').catch(() => {});
+        }
+      }
+
       // Blokir menu klik kanan, salin/potong di luar input, dan drag
       document.addEventListener('contextmenu', (e) => {
         const target = e.target;
@@ -836,39 +846,43 @@
           if (evtName !== 'dragstart' && isEditable) return;
           e.preventDefault();
           if (evtName === 'copy' || evtName === 'cut') {
+            clearClipboardBestEffort();
             showPrivacyMask('Penyalinan konten halaman dibatasi.', 1500);
           }
         });
       });
 
-      // Deteksi & blokir tombol PrintScreen serta pintasan screenshot/print/devtools umum
+      // Deteksi & blokir PrintScreen, macOS screenshot (Meta+Shift+3/4/5), Ctrl+Shift+S, Ctrl+P, Ctrl+S, F12, Ctrl+Shift+I/J/C
       window.addEventListener('keydown', (e) => {
         const key = (e.key || '').toLowerCase();
+        const code = (e.code || '').toLowerCase();
         const isPrintScreen = e.key === 'PrintScreen' || key === 'printscreen' || e.keyCode === 44;
         const hasModifier = e.ctrlKey || e.metaKey;
+        const isMacShot = e.metaKey && e.shiftKey && ['3', '4', '5'].includes(key);
         const isSaveScreen = hasModifier && e.shiftKey && key === 's';
+        const isSavePage = hasModifier && !e.shiftKey && key === 's';
         const isPrintShortcut = hasModifier && key === 'p';
         const isDevToolsKey =
           e.key === 'F12' ||
           key === 'f12' ||
+          code === 'f12' ||
           (hasModifier && e.shiftKey && ['i', 'j', 'c'].includes(key));
 
-        if (isPrintScreen) {
+        if (isPrintScreen || isMacShot) {
           e.preventDefault();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('').catch(() => {});
-          }
+          clearClipboardBestEffort();
           showPrivacyMask(
-            'Tombol PrintScreen terdeteksi — layar disamarkan sementara. (Catatan: pembatasan browser bersifat best-effort dan tidak dapat sepenuhnya menghentikan tangkapan layar OS atau kamera).',
-            2600
+            'Percobaan tangkapan layar terdeteksi — layar disamarkan sementara.',
+            2800
           );
           return;
         }
 
-        if (isSaveScreen || isPrintShortcut || isDevToolsKey) {
+        if (isSaveScreen || isSavePage || isPrintShortcut || isDevToolsKey) {
           e.preventDefault();
+          clearClipboardBestEffort();
           showPrivacyMask(
-            'Pintasan sistem/cetak/inspeksi diblokir di halaman ini. (Catatan: pembatasan web bersifat best-effort terhadap tangkapan layar OS atau kamera).',
+            'Pintasan sistem/simpan/cetak/inspeksi diblokir di halaman ini.',
             2000
           );
         }
@@ -877,12 +891,24 @@
       window.addEventListener('keyup', (e) => {
         if (e.key === 'PrintScreen' || (e.key || '').toLowerCase() === 'printscreen' || e.keyCode === 44) {
           e.preventDefault();
+          clearClipboardBestEffort();
           showPrivacyMask(
             'Tangkapan layar terdeteksi — perlindungan layar aktif sementara.',
-            2600
+            2800
           );
         }
       }, true);
+
+      // Masking otomatis saat kursor keluar dari viewport (desktop)
+      document.addEventListener('mouseleave', () => {
+        showPrivacyMask('Kursor keluar dari jendela — tampilan disamarkan sementara.');
+      });
+
+      document.addEventListener('mouseenter', () => {
+        if (!document.hidden && document.hasFocus() && maskTimer === null) {
+          hidePrivacyMask();
+        }
+      });
 
       // Masking otomatis saat jendela kehilangan fokus atau tab disembunyikan
       window.addEventListener('blur', () => {
